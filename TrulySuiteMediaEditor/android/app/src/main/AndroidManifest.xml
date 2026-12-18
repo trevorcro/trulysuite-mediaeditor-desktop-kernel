@@ -52,6 +52,30 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- In Android's share sheet for videos, sounds and pictures (the
+             user asked, 2026-12-18: "same with media editor"): a video opens
+             the advanced video editor, a sound the sound editor, a picture
+             the photo editor. truly_share_receive's door, given its MIME
+             types here. No permission: a share carries its own read
+             grant. -->
+        <activity
+            android:name="org.unifiedhub.truly_share_receive.ShareReceiveActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
